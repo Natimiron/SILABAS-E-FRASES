@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Jogo Silábico – 3º Ano</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #e6f7ff;
+    text-align: center;
+    margin: 0;
+    padding: 10px;
+}
+
+h1 {
+    color: #2b7cff;
+}
+
+h2 {
+    color: #444;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+.botao {
+    font-size: 22px;
+    padding: 14px;
+    margin: 5px;
+    cursor: pointer;
+    border-radius: 14px;
+    border: none;
+    background: #ffd966;
+}
+
+.botao:hover {
+    background: #ffb703;
+}
+
+.area {
+    font-size: 32px;
+    margin: 15px;
+    min-height: 50px;
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.imagem {
+    font-size: 80px;
+    margin-top: 10px;
+}
+
+.frase {
+    font-size: 28px;
+    margin-top: 10px;
+}
+
+footer {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎲 Jogo Silábico – 3º Ano</h1>
+
+<div class="container">
+
+<h2>Vogais</h2>
+<div id="vogais"></div>
+
+<h2>Sílabas</h2>
+<div id="silabas"></div>
+
+<h2>Palavras</h2>
+<div id="palavras"></div>
+
+<h2>Construção</h2>
+<div class="area" id="area"></div>
+
+<div class="imagem" id="imagem">🖼️</div>
+<div class="frase" id="frase"></div>
+
+<button class="botao" onclick="limpar()">🔄 Limpar</button>
+
+</div>
+
+<footer>
+Jogo educativo – Alfabetização • 3º Ano
+</footer>
+
+<script>
+const vogais = [
+ "A","E","I","O","U",
+ "Á","É","Í","Ó","Ú",
+ "Ã","Õ","Â","Ê","Ô"
+];
+
+const silabas = [
+ "BA","BE","BI","BO","BU",
+ "CA","CO","CU",
+ "DA","DE","DI","DO","DU",
+ "FA","FE","FI","FO","FU",
+ "LA","LE","LI","LO","LU",
+ "MA","ME","MI","MO","MU",
+ "NA","NE","NI","NO","NU",
+ "PA","PE","PI","PO","PU",
+ "TA","TE","TI","TO","TU",
+ "VA","VE","VI","VO","VU"
+];
+
+const palavras = [
+ "BOLA","MALA","PATO","VACA","LATA",
+ "MENINA","MENINO","CAVALO"
+];
+
+const frases = {
+ "A MENINA VÊ A BOLA": "⚽",
+ "O PATO NADA NO LAGO": "🦆",
+ "A VACA COME CAPIM": "🐄",
+ "O MENINO VÊ O CAVALO": "🐎",
+ "A BOLA CAI NO CHÃO": "⚽"
+};
+
+let textoAtual = "";
+
+function falar(texto) {
+ const voz = new SpeechSynthesisUtterance(texto);
+ voz.lang = "pt-BR";
+ speechSynthesis.speak(voz);
+}
+
+function criarBotoes(lista, destino) {
+ lista.forEach(item => {
+   const btn = document.createElement("button");
+   btn.innerText = item;
+   btn.className = "botao";
+   btn.onclick = () => {
+     textoAtual += item + " ";
+     document.getElementById("area").innerText = textoAtual;
+     falar(item);
+     verificarFrase();
+   };
+   destino.appendChild(btn);
+ });
+}
+
+function verificarFrase() {
+ const texto = textoAtual.trim().toUpperCase();
+ if (frases[texto]) {
+   document.getElementById("imagem").innerText = frases[texto];
+   document.getElementById("frase").innerText = texto;
+   falar(texto);
+ }
+}
+
+function limpar() {
+ textoAtual = "";
+ document.getElementById("area").innerText = "";
+ document.getElementById("imagem").innerText = "🖼️";
+ document.getElementById("frase").innerText = "";
+}
+
+criarBotoes(vogais, document.getElementById("vogais"));
+criarBotoes(silabas, document.getElementById("silabas"));
+criarBotoes(palavras, document.getElementById("palavras"));
+</script>
+
+</body>
+</html>
